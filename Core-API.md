@@ -48,7 +48,7 @@
 Плагин core запоминает id плагина, который зарегистрировал альтернативу. При его выгрузке все альтернативы, которые он зарегистрировал, будут удалены.
 
 ---
-### <a name="register-alternative"></a>core:register-alternatives
+### <a name="register-alternatives"></a>core:register-alternatives
 #### Данные: List<Map<String, Object>>
 
 Аналогично команде выше, только регистрируется список альтернатив.
@@ -135,7 +135,7 @@
 Подписывает команду commandName на событие eventName. Если rule не указано, то команда будет вызвана безусловно. Если указано msgData, то msgData будет передано в команду при вызове.
 
 ---
-### <a name="remove-set-event-link"></a>core:remove-set-event-link
+### <a name="remove-event-link"></a>core:remove-set-event-link
 #### Данные: Map<String, Object>
 
     eventName: String
