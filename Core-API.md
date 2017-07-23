@@ -2,8 +2,8 @@
 
 | Имя | Тип аргумента | Краткое описание |
 |-|-|-|
-| core-events:plugin-load | String | Загружен новый плагин |
-| core-events:plugin-unload | String | Выгружен плагин |
+| [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
+| [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
 
 ### Функции
 
@@ -36,6 +36,24 @@
 
 ## Описание
 
+### <a name="plugin-load"></a>core-events:plugin-load
+#### Данные: String
+
+    id плагина
+
+Посылается ядром каждый раз, когда загружается новый плагин.
+
+Это не обычное сообщение. При подписке на него подписчику сразу же будут присланы сообщения на каждый уже загруженный плагин. Таким образом вы можете узнать начальный список плагинов.
+
+---
+### <a name="plugin-unload"></a>core-events:plugin-unload
+#### Данные: String
+
+    id плагина
+
+Посылается ядром каждый раз, когда выгружается какой-нибудь плагин.
+
+---
 ### <a name="register-alternative"></a>core:register-alternative
 #### Данные: Map<String, Object>
 
