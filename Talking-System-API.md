@@ -9,7 +9,8 @@
 
 | Имя | Параметр | Ответ | Краткое описание |
 |-|-|-|-|
-| [talk:request](#request) | Map | Нет | Запрос на произнесение фразы |
+| [talk:request](#request) | Map | Да | Запрос на произнесение фразы |
+| [talk:request](#request2) | String | Да | Запрос на произнесение фразы |
 | [talk:make-character-influence](#make-character-influence) | Map | Нет | Влияние на характер персонажа |
 | [talk:make-emotion-influence](#make-emotion-influence) | Map | Нет | Влияние на эмоциональное состояние персонажа |
 | [talk:create-quotes-base](#create-quotes-base) | Map | Нет | Дерегистрация альтернативы |
@@ -54,7 +55,27 @@
     purpose: String
     priority: Integer
 
-Подбирает подходящую под указанное назначение (purpose) фразу и отправляет её на все подписанные теги.
+#### Ответное сообщение: Map<String, Object>
+
+    text: String
+    priority: Integer
+    characterImage: String
+
+Подбирает подходящую под указанное назначение (purpose) фразу. Далее, если сообщение отправлено без обратной функции, то фраза отправляется в DeskChan:say, иначе возвращается в обратную функцию.
+
+---
+### <a name="request2"></a>talk:request
+#### Данные: String
+
+    назначение фразы
+
+#### Ответное сообщение: Map<String, Object>
+
+    text: String
+    priority: Integer
+    characterImage: String
+
+Подбирает подходящую под указанное назначение (purpose). Далее, если сообщение отправлено без обратной функции, то фраза отправляется в DeskChan:say, иначе возвращается в обратную функцию.
 
 ---
 ### <a name="make-character-influence"></a>talk:make-character-influence
