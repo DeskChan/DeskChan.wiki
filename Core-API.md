@@ -12,27 +12,27 @@
 | [core:register-alternative](#register-alternative) | Map | Нет | Регистрация альтернативы |
 | [core:register-alternatives](#register-alternatives) | List | Нет | Регистрация альтернатив |
 | [core:unregister-alternative](#unregister-alternative) | Map | Нет | Дерегистрация альтернативы |
-| core:change-alternative-priority | Map | Нет | Смена приоритета альтернативы |
-| core:query-alternatives-map | Нет | Да | Получение списка альтернатив |
+| [core:change-alternative-priority](#change-alternative-priority) | Map | Нет | Смена приоритета альтернативы |
+| [core:query-alternatives-map](#query-alternatives-map) | Нет | Да | Получение списка альтернатив |
 ||
-| core:add-command | Map | Нет | Регистрация команды |
-| core:remove-command | String | Нет | Дерегистрация команды |
-| core:add-event | Map | Нет | Регистрация события |
-| core:remove-event | String | Нет | Дерегистрация события |
-| core:set-event-link | Map | Нет | Указание связи событие-команда |
-| core:remove-event-link | Map | Нет | Удаление связи событие-команда |
-| core:get-commands-match | Map | Да | Получение списка подписанных на событий команд |
+| [core:add-command](#add-command) | Map | Нет | Регистрация команды |
+| [core:remove-command](#remove-command) | String | Нет | Дерегистрация команды |
+| [core:add-event](#add-event) | Map | Нет | Регистрация события |
+| [core:remove-event](#remove-event) | String | Нет | Дерегистрация события |
+| [core:set-event-link](#set-event-link) | Map | Нет | Указание связи событие-команда |
+| [core:remove-event-link](#remove-event-link) | Map | Нет | Удаление связи событие-команда |
+| [core:get-commands-match](#get-commands-match) | Map | Да | Получение списка подписанных на событий команд |
 ||
-| core:create-pipe | String | Нет | Создание конвейера |
-| core:append-pipe-stage | Map | Нет | Присоединение к конвейеру снизу |
-| core:prepend-pipe-stage | Map | Нет | Присоединение к конвейеру сверху |
-| core:remove-pipe-stage | Map | Нет | Отсоединение от конвейера |
-| core:destroy-pipe | String | Нет | Удаление конвейера |
+| [core:create-pipe](#create-pipe) | String | Нет | Создание конвейера |
+| [core:append-pipe-stage](#append-pipe-stage) | Map | Нет | Присоединение к конвейеру снизу |
+| [core:prepend-pipe-stage](#prepend-pipe-stage) | Map | Нет | Присоединение к конвейеру сверху |
+| [core:remove-pipe-stage](#remove-pipe-stage) | Map | Нет | Отсоединение от конвейера |
+| [core:destroy-pipe](#destroy-pipe) | String | Нет | Удаление конвейера |
 ||
-| core-utils:notify-after-delay | Map | Да | Таймер |
-| core-utils:distribute-resources | String | Нет | Распределить ресурсы из списка ресурсов |
-| core:get-plugin-data-dir | Нет | Да | Получение каталога данных плагина |
-| core:quit | Нет | Нет | Безусловное завершение работы |
+| [core-utils:notify-after-delay](#notify-after-delay) | Map | Да | Таймер |
+| [core-utils:distribute-resources](#distribute-resources) | String | Нет | Распределить ресурсы из списка ресурсов |
+| [core:get-plugin-data-dir](#get-plugin-data-dir) | Нет | Да | Получение каталога данных плагина |
+| [core:quit](#quit) | Нет | Нет | Безусловное завершение работы |
 
 ## Описание
 
