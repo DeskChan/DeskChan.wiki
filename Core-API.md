@@ -7,10 +7,11 @@
 
 ### Функции
 
-| Имя | Тип аргумента | Содержание аргумента | Возвращает ответ | Краткое описание |
+| Имя | Тип аргумента | Содержание аргумента | Ответ | Краткое описание |
 |-|-|-|-|-|
-| <span style="color:blue">core:register-alternative</span> | Map | srcTag: String<br>dstTag: String<br>priority: Integer | Нет | Регистрация альтернативы |
+| core:register-alternative | Map | srcTag: String<br>dstTag: String<br>priority: Integer | Нет | Регистрация альтернативы |
 | core:add-command | Map | tag: String<br>Любые данные | Нет | Регистрация команды |
 | core:add-event | Map | tag: String<br>Любые данные | Нет | Регистрация события |
 | core:remove-event | Map | tag: String | Нет | Дерегистрация события |
-| core:remove-command | Map | tag: String | Нет | Дерегистрация команды |
+| core:set-event-link | Map | eventName: String<br>commandName: String<br>rule: String<br>msgTag: Object | Нет | Указание связи событие-команда |
+| core:remove-command | Map | eventName: String<br>commandName: String | Нет | Удаление связи событие-команда |
