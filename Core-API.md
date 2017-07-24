@@ -224,7 +224,6 @@
 ### <a name="notify-after-delay"></a>core-utils:notify-after-delay
 #### Данные: Map<String, Object>
 
-    seq: Object (рекомендуется Integer)
     delay: int или long (опционален)
     
 #### Ответное сообщение: Map<String, Object>
