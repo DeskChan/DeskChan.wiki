@@ -393,7 +393,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Показывает окно сообщения с названием name и текстом text.
 
 ---
-### <a name="show-notification"></a>gui:show-notification
+### <a name="choose-files"></a>gui:choose-files
 #### Данные: Map<String, Object>
 
     title: String (опционально)
@@ -419,7 +419,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
     extensions (List<String>) — список расширений в формате *.<расширение>
 
 ---
-### <a name="show-notification"></a>gui:show-notification
+### <a name="choose-directory"></a>gui:choose-directory
 #### Данные: Map<String, Object>
 
     title: String (опционально)
