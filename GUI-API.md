@@ -26,16 +26,16 @@
 | [gui:set-image](#set-image) | String | Нет | Сменить стандартный спрайт |
 | [gui:change-skin](#change-skin) | String | Нет | Сменить текущий пакет спрайтов |
 | [gui:change-skin-opacity](#change-skin-opacity) | Map | Нет | Сменить прозрачность персонажа |
+| [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
+| [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
+| [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
+| [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | Нет | Сменить режим положения облачка |
 | [gui:resize-character](#resize-character) | Map | Нет | Сменить размер персонажа |
 | [gui:setup-options-tab](#setup-options-tab) | Map | Нет | Создать/Обновить вкладку в опциях |
 | [gui:show-custom-window](#show-custom-window) | Map | Нет | Создать окно с настраиваевым содержимым |
 | [gui:show-notification](#show-notification) | Map | Нет | Показать уведомление |
 | [gui:choose-files](#choose-files) | Map | Да | Диалог выбора нескольких файлов |
 | [gui:choose-directory](#choose-directory) | Map | Да | Диалог выбора папки |
-| [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
-| [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
-| [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
-| [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | Нет | Сменить режим положения облачка |
 
 ## Описание
 
@@ -294,6 +294,48 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
 
 ---
+### <a name="change-balloon-timeout"></a>gui:change-balloon-timeout
+#### Данные: Map<String, Object>
+
+    value: Double
+    save: boolean (опционально)
+
+Изменяет задержку на сообщениях на value. Указывается в мс.
+
+Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
+
+---
+### <a name="change-balloon-opacity"></a>gui:change-balloon-opacity
+#### Данные: Map<String, Object>
+
+    value: Double
+    save: boolean (опционально)
+
+Изменяет непрозрачность облачка на value. Чем меньше значение, тем прозрачнее изображение. Указывается в числе от 0.0 до 1.0.
+
+Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
+
+---
+### <a name="change-layer-mode"></a>gui:change-layer-mode
+#### Данные: Map<String, Object>
+
+    value: String
+    save: boolean (опционально)
+
+Изменяет режим положения окна на value. Возможные значения: "ALWAYS_TOP", "TOP_IF_MESSAGE", "ALWAYS_NORMAL".
+
+Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
+
+---
+### <a name="change-balloon-position-mode"></a>gui:change-balloon-position-mode
+#### Данные: Map<String, Object>
+
+    value: String
+    save: boolean (опционально)
+
+Изменяет режим положения облачка на value. Возможные значения: "AUTO", "ABSOLUTE", "RELATIVE".
+
+---
 ### <a name="resize-character"></a>gui:resize-character
 #### Данные: Map<String, Object>
 
@@ -341,3 +383,50 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 Полная справка по элементам в статье "Элементы управления".
 
+---
+### <a name="show-notification"></a>gui:show-notification
+#### Данные: Map<String, Object>
+
+    name: String
+    text: String
+
+Показывает окно сообщения с названием name и текстом text.
+
+---
+### <a name="show-notification"></a>gui:show-notification
+#### Данные: Map<String, Object>
+
+    title: String (опционально)
+    multiple: boolean (опционально)
+    initialDirectory: String (опционально)
+    initialFilename: String (опционально)
+    saveDialog: boolean (опционально)
+    filters: List<Map<String, Object>> (опционально)
+
+#### Ответное сообщение: Map<String, Object>
+  
+    path: String
+      или
+    paths: List<String>
+
+Отображает диалоговое окно, позволяющее пользователю выбрать файл(ы). В ответ приходит строка (path) или список строк с путями (paths) до выбранных файлов. Параметр multiple как раз отвечает за то, можно ли выбирать несколько файлов. По умолчанию он равен false.
+
+С помощью title можно изменить заголовок окна, используя initialDirectory — начальную директорию, а с помощью initialFilename — предложить название файла. Для выбора несуществующего файла или файла, разрешённого пользователем к перезаписи, установите saveDialog в true.
+
+Для фильтрации по расширениям есть параметр filters. Он принимает список, из которого пользователь сможет выбрать нужный ему фильтр. Каждый фильтр представляет собой словарь из двух значений:
+
+    description (String) — описание фильтра
+    extensions (List<String>) — список расширений в формате *.<расширение>
+
+---
+### <a name="show-notification"></a>gui:show-notification
+#### Данные: Map<String, Object>
+
+    title: String (опционально)
+    initialDirectory: String (опционально)
+
+#### Ответное сообщение: Map<String, Object>
+  
+    path: String
+
+Отображает диалоговое окно, позволяющее пользователю выбрать папку. В ответ приходит строка с путём (path) до выбранной директории. С помощью параметра title можно изменить заголовок окна, а используя initialDirectory — начальную директорию.
