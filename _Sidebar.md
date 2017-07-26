@@ -8,6 +8,7 @@
 
 **API**
  - [Core](https://github.com/deskchanproject/DeskChanJava/wiki/Core-API)
+ - [GUI](https://github.com/deskchanproject/DeskChanJava/wiki/GUI-API)
  - [Talking System](https://github.com/deskchanproject/DeskChanJava/wiki/Talking-System-API)
 
 **Характер**
