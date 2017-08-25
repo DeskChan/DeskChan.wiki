@@ -30,6 +30,8 @@
 | [gui:set-skin-filter](#set-skin-filter) | Map | Нет | Наложить (сбросить) цветовой фильтр на персонажа |
 | [gui:resize-character](#resize-character) | Map | Нет | Сменить размер персонажа |
 | [gui:change-skin-opacity](#change-skin-opacity) | Map | Нет | Сменить прозрачность персонажа |
+| [gui:hide-character](#hide-character) | Нет | Нет | Скрывает персонажа |
+| [gui:show-character](#show-character) | Нет | Нет | Возвращает персонажа из скрытия |
 |||||
 | [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
@@ -316,6 +318,18 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Изменяет непрозрачность персонажа. Чем меньше значение, тем прозрачнее изображение. Значение можно задать абсолютно (absolute) либо относительно текущего уровня (relative).
 
 Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
+
+---
+### <a name="hide-character"></a>gui:hide-character
+#### Данные: Нет
+
+Прячет персонажа.
+
+---
+### <a name="show-character"></a>gui:show-character
+#### Данные: Нет
+
+Возвращает видимость персонажа.
 
 ---
 ### <a name="change-balloon-timeout"></a>gui:change-balloon-timeout
