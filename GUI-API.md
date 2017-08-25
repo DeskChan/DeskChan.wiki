@@ -8,6 +8,7 @@
 | [gui-events:character-double-click](#character-double-click) | Map | Двойной клик левой кнопкой по персонажу |
 | [gui-events:character-mouse-moved](#character-mouse-moved) | Map | Перемещение курсора над персонажем |
 | [gui-events:character-scroll](#character-scroll) | Map | Прокрутка колеса мыши над персонажем |
+|||||
 | [gui-events:balloon-left-click](#balloon-left-click) | Map | Клик левой кнопкой мыши по сообщению |
 | [gui-events:balloon-right-click](#balloon-right-click) | Map | Клик правой кнопкой мыши по сообщению |
 | [gui-events:balloon-middle-click](#balloon-middle-click) | Map | Клик средней кнопкой мыши по сообщению |
@@ -23,19 +24,28 @@
 | [gui:register-simple-actions](#register-simple-actions) | Map | Нет | Добавление подменю из пунктов в контекстное меню |
 | [gui:say](#say) | Map | Нет | Показать сообщение |
 | [gui:say](#say2) | String | Нет | Показать сообщение |
+|||||
 | [gui:set-image](#set-image) | String | Нет | Сменить стандартный спрайт |
 | [gui:change-skin](#change-skin) | String | Нет | Сменить текущий пакет спрайтов |
+| [gui:set-skin-filter](#set-skin-filter) | Map | Нет | Наложить (сбросить) цветовой фильтр на персонажа |
+| [gui:resize-character](#resize-character) | Map | Нет | Сменить размер персонажа |
 | [gui:change-skin-opacity](#change-skin-opacity) | Map | Нет | Сменить прозрачность персонажа |
+|||||
 | [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
-| [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
 | [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | Нет | Сменить режим положения облачка |
-| [gui:resize-character](#resize-character) | Map | Нет | Сменить размер персонажа |
-| [gui:setup-options-tab](#setup-options-tab) | Map | Нет | Создать/Обновить вкладку в опциях |
+|||||
+| [gui:setup-options-tab](#setup-options-tab) | Map | Нет | Создать/Перерисовать вкладку в опциях |
+| [gui:update-options-tab](#update-options-tab) | Map | Нет | Обновить поля во вкладке опций |
+| [gui:setup-options-submenu](#setup-options-submen) | Map | Нет | Создать/Перерисовать подменю вкладки "Плагины" |
+| [gui:update-options-submen](#update-options-submen) | Map | Нет | Обновить поля подменю вкладки "Плагины" |
 | [gui:show-custom-window](#show-custom-window) | Map | Нет | Создать окно с настраиваевым содержимым |
 | [gui:show-notification](#show-notification) | Map | Нет | Показать уведомление |
+|||||
+| [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
 | [gui:choose-files](#choose-files) | Map | Да | Диалог выбора нескольких файлов |
 | [gui:choose-directory](#choose-directory) | Map | Да | Диалог выбора папки |
+| [gui:play-sound](#play-sound) | Map | Нет | Возпроизвести звук |
 
 ## Описание
 
@@ -283,6 +293,17 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Меняет текущий скин. Изменение будет сохранено в настройках.
 
 ---
+### <a name="set-skin-filter"></a>gui:set-skin-filter
+#### Данные: Map<String, Object>
+
+    red: Float
+    green: Float
+    blue: Float
+    opacity: Float
+
+Накладывает указанный цветовой фильтр на персонажа. Если все переданные значения равны единице, то фильтр сбрасывается.
+
+---
 ### <a name="change-skin-opacity"></a>gui:change-skin-opacity
 #### Данные: Map<String, Object>
 
@@ -366,11 +387,50 @@ nodeX/nodeY - координаты мыши во время прокрутки �
     msgTag: String (опционально)
     controls: List<Map<String, Object>>
 
-Создаёт или обновляет уже существующую вкладку настроек для плагина, отправившего это сообщение (автоматически удаляется при его выгрузке). В качестве содержимого вкладки выступают элементы, перечисленные в controls.
+Создаёт или перерисовывает уже существующую вкладку настроек для плагина, отправившего это сообщение (автоматически удаляется при его выгрузке). В качестве содержимого вкладки выступают элементы, перечисленные в controls.
 
-Если указан параметр msgTag, то на вкладку будет добавлена кнопка "Сохранить", которая при нажатии отправляет сообщение с указанным тегом и со значениями элементов управления.
+Если указан параметр msgTag, то на вкладку будет добавлена кнопка "Сохранить", которая при нажатии отправляет сообщение с указанным тегом и со значениями элементов управления. 
 
 Полная справка по элементам в статье "Элементы управления".
+
+---
+### <a name="setup-options-submenu"></a>gui:setup-options-submenu
+#### Данные: Map<String, Object>
+
+    name: String
+    msgTag: String (опционально)
+    onClose: String (опционально)
+    controls: List<Map<String, Object>>
+
+Аналогично предыдущему. Если передан тег onClose, вам придёт уведомление о том, что окно закрыто.
+
+---
+### <a name="update-options-tab"></a>gui:update-options-tab
+#### Данные: Map<String, Object>
+
+    name: String
+    msgTag: String (опционально)
+    controls: List<Map<String, Object>>
+        id: String
+        value: Object
+        disabled: Boolean
+
+Обновляет поля уже созданной вкладки в опциях только для указанных в массиве элементов. Остальные поля не претерпевают никаких изменений.
+
+Полная справка по элементам в статье "Элементы управления".
+
+---
+### <a name="update-options-submenu"></a>gui:update-options-submenu
+#### Данные: Map<String, Object>
+
+    name: String
+    msgTag: String (опционально)
+    controls: List<Map<String, Object>>
+        id: String
+        value: Object
+        disabled: Boolean
+
+Аналогично предыдущему
 
 ---
 ### <a name="show-custom-window"></a>gui:show-custom-window
@@ -433,3 +493,12 @@ nodeX/nodeY - координаты мыши во время прокрутки �
     path: String
 
 Отображает диалоговое окно, позволяющее пользователю выбрать папку. В ответ приходит строка с путём (path) до выбранной директории. С помощью параметра title можно изменить заголовок окна, а используя initialDirectory — начальную директорию.
+
+---
+### <a name="play-sound"></a>gui:play-sound
+#### Данные: Map<String, Object>
+
+    file: String 
+    volume: Float (опционально)
+
+Проигрывает звук, находящийся по адресу file, с громкостью volume.
