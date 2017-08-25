@@ -4,6 +4,7 @@
 |-|-|-|
 | [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
 | [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
+| [core-events:loading-complete](#loading-complete) | Нет | Все плагины загружены в программу |
 
 ### Функции
 
@@ -52,6 +53,12 @@
     id плагина
 
 Посылается ядром каждый раз, когда выгружается какой-нибудь плагин.
+
+---
+### <a name="loading-complete"></a>core-events:loading-complete
+#### Данные: Нет
+
+Посылается ядром единожды, когда произведена начальная загрузка программы.
 
 ---
 ### <a name="register-alternative"></a>core:register-alternative
@@ -149,8 +156,9 @@
     commandName: String
     rule: String (опционально)
     msgData: Object (опционально)
+    isDefault: Boolean (опционально)
 
-Подписывает команду commandName на событие eventName. Если rule не указано, то команда будет вызвана безусловно. Если указано msgData, то msgData будет передано в команду при вызове.
+Подписывает команду commandName на событие eventName. Если rule не указано, то команда будет вызвана безусловно. Если указано msgData, то msgData будет передано в команду при вызове. Если не указано isDefault, то подписка будет подпиской по умолчанию, то есть неудаляемой.
 
 ---
 ### <a name="remove-event-link"></a>core:remove-set-event-link
