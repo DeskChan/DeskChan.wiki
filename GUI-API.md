@@ -44,6 +44,7 @@
 | [gui:update-options-submen](#update-options-submen) | Map | Нет | Обновить поля подменю вкладки "Плагины" |
 | [gui:show-custom-window](#show-custom-window) | Map | Нет | Создать окно с настраиваевым содержимым |
 | [gui:show-custom-submenu](#show-custom-submenu) | String | Нет | Открыть ранее заданное окно настроек |
+| [gui:show-custom-submenu](#show-custom-submenu2) | Map | Нет | Открыть ранее заданное окно настроек |
 | [gui:show-notification](#show-notification) | Map | Нет | Показать уведомление |
 |||||
 | [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
@@ -473,6 +474,15 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 #### Данные: String
 
 Открывает заранее созданное окно настроек плагина под указанным именем.
+
+---
+### <a name="show-custom-submenu2"></a>gui:show-custom-submenu
+#### Данные: Map<String, Object>
+
+    owner: String
+    menu: String
+
+Открывает заранее созданное окно настроек плагина owner под именем menu. Для случаев, когда запрос на открытие окна отправляется вне вашего плагина (например через кнопку из GUI).
 
 ---
 ### <a name="show-notification"></a>gui:show-notification
