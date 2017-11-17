@@ -32,6 +32,7 @@
 | [gui:change-skin-opacity](#change-skin-opacity) | Map | Нет | Сменить прозрачность персонажа |
 | [gui:hide-character](#hide-character) | Нет | Нет | Скрывает персонажа |
 | [gui:show-character](#show-character) | Нет | Нет | Возвращает персонажа из скрытия |
+| [gui:send-character-front](#send-character-front) | Нет | Нет | Переносит персонажа поверх всех окон |
 |||||
 | [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
@@ -42,6 +43,7 @@
 | [gui:setup-options-submenu](#setup-options-submen) | Map | Нет | Создать/Перерисовать подменю вкладки "Плагины" |
 | [gui:update-options-submen](#update-options-submen) | Map | Нет | Обновить поля подменю вкладки "Плагины" |
 | [gui:show-custom-window](#show-custom-window) | Map | Нет | Создать окно с настраиваевым содержимым |
+| [gui:show-custom-submenu](#show-custom-submenu) | String | Нет | Открыть ранее заданное окно настроек |
 | [gui:show-notification](#show-notification) | Map | Нет | Показать уведомление |
 |||||
 | [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
@@ -332,6 +334,12 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Возвращает видимость персонажа.
 
 ---
+### <a name="send-character-front"></a>gui:send-character-front
+#### Данные: Нет
+
+Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
+
+---
 ### <a name="change-balloon-timeout"></a>gui:change-balloon-timeout
 #### Данные: Map<String, Object>
 
@@ -459,6 +467,12 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Если указан параметр msgTag, то на вкладку будет добавлена кнопка "Сохранить", которая при нажатии отправляет сообщение с указанным тегом и со значениями элементов управления.
 
 Полная справка по элементам в статье "Элементы управления".
+
+---
+### <a name="show-custom-submenu"></a>gui:show-custom-submenu
+#### Данные: String
+
+Открывает заранее созданное окно настроек плагина под указанным именем.
 
 ---
 ### <a name="show-notification"></a>gui:show-notification
