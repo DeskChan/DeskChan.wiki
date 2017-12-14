@@ -10,8 +10,7 @@
 
 | Имя | Параметр | Ответ | Краткое описание |
 |-|-|-|-|
-| [talk:request](#request) | Map | Да | Запрос на произнесение фразы |
-| [talk:request](#request2) | String | Да | Запрос на произнесение фразы |
+| [talk:request-say](#request-say) | Map | Да | Запрос на произнесение фразы |
 | [talk:make-character-influence](#make-character-influence) | Map | Нет | Влияние на характер персонажа |
 | [talk:make-emotion-influence](#make-emotion-influence) | Map | Нет | Влияние на эмоциональное состояние персонажа |
 | [talk:create-quotes-base](#create-quotes-base) | Map | Нет | Дерегистрация альтернативы |
@@ -58,33 +57,21 @@
 Уведомляет о том, что у персонажа сменилась текущая эмоция.
 
 ---
-### <a name="request"></a>talk:request
+### <a name="request-say"></a>talk:request-say
 #### Данные: Map<String, Object>
 
-    purpose: String
-    priority: Integer
+purpose: String
+priority: Integer
+
+#### Либо: purpose:String
 
 #### Ответное сообщение: Map<String, Object>
 
-    text: String
-    priority: Integer
-    characterImage: String
+text: String
+priority: Integer
+characterImage: String
 
-Подбирает подходящую под указанное назначение (purpose) фразу. Далее, если сообщение отправлено без обратной функции, то фраза отправляется в DeskChan:say, иначе возвращается в обратную функцию.
-
----
-### <a name="request2"></a>talk:request
-#### Данные: String
-
-    назначение фразы
-
-#### Ответное сообщение: Map<String, Object>
-
-    text: String
-    priority: Integer
-    characterImage: String
-
-Подбирает подходящую под указанное назначение (purpose). Далее, если сообщение отправлено без обратной функции, то фраза отправляется в DeskChan:say, иначе возвращается в обратную функцию.
+Подбирает подходящую под указанное назначение (purpose) и под текущий характер фразу. Далее, если сообщение отправлено без обратной функции, то фраза отправляется в DeskChan:say, иначе возвращается в ответ.
 
 ---
 ### <a name="make-character-influence"></a>talk:make-character-influence
