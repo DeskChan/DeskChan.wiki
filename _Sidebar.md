@@ -10,6 +10,7 @@
  - [Сценарии](https://github.com/DeskChan/DeskChan/wiki/%D0%A1%D1%86%D0%B5%D0%BD%D0%B0%D1%80%D0%B8%D0%B8)
 
 **API**
+ - [Интерфейс плагина](https://github.com/DeskChan/DeskChan/wiki/Интерфейс-плагина)
  - [Основное (DeskChan)](https://github.com/deskchanproject/DeskChanJava/wiki/DeskChan-General-API)
  - [Core](https://github.com/deskchanproject/DeskChanJava/wiki/Core-API)
  - [GUI](https://github.com/deskchanproject/DeskChanJava/wiki/GUI-API)
