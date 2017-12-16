@@ -5,6 +5,7 @@
 | [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
 | [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
 | [core-events:loading-complete](#loading-complete) | Нет | Все плагины загружены в программу |
+| [core:update-links](#update-links) | List | Изменился список команд, подписанных на событие |
 
 ### Функции
 
@@ -59,6 +60,16 @@
 #### Данные: Нет
 
 Посылается ядром единожды, когда произведена начальная загрузка программы.
+
+---
+### <a name="update-links"></a>core:update-links
+#### Данные: List<Map>
+
+    tag: String
+    rule: String
+    msgData: Object
+
+Посылается каждый раз, когда обновляется список подписанных на событие команд. Отправляется не напрямую, а с добавлением тега, например для события speech:get список подписанных команд будет отправлен на core:update-links:speech:get.
 
 ---
 ### <a name="register-alternative"></a>core:register-alternative
