@@ -19,7 +19,7 @@
 ### <a name="user-said"></a>DeskChan:user-said
 #### Данные: Map<String, Object>
 
-    value: String
+    msgData: String
 
 Пользователь сказал что-либо.
 
@@ -27,8 +27,8 @@
 ### <a name="request-say"></a>DeskChan:request-say
 #### Данные: Map<String, Object>
 
-purpose: String
-priority: Integer
+    purpose: String
+    priority: Integer
 
 #### Либо: purpose:String
 
