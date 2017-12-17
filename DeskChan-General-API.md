@@ -77,4 +77,5 @@ characterImage: String
     name: String
     text: String
 
+или text: String
 Показывает окно сообщения с названием name и текстом text.
