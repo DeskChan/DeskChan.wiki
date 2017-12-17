@@ -8,12 +8,12 @@
 
 | Имя | Параметр | Ответ | Краткое описание |
 |-|-|-|-|
-| [DeskChan:say](#say) | Map | Нет | Запрос на произнесение определённого текста |
-| [DeskChan:request-say](#say) | Map | Нет | Запрос на произнесение фразы с определённым контекстом с учётом характера |
-| [DeskChan:register-simple-action](#register-simple-action) | Map | Нет | Создание пункта в контекстном меню |
-| [DeskChan:register-simple-actions](#register-simple-actions) | List | Нет | Создание подменю из пунктов в контекстном меню |
-| [DeskChan:request-user-speech](#request-user-speech) | Нет | Да | Запрос следующей реплики пользователя |
-
+| [DeskChan:say](#say) | Map | — | Запрос на произнесение определённого текста |
+| [DeskChan:request-say](#say) | Map | — | Запрос на произнесение фразы с определённым контекстом с учётом характера |
+| [DeskChan:register-simple-action](#register-simple-action) | Map | — | Создание пункта в контекстном меню |
+| [DeskChan:register-simple-actions](#register-simple-actions) | List | — | Создание подменю из пунктов в контекстном меню |
+| [DeskChan:request-user-speech](#request-user-speech) | — | Да | Запрос следующей реплики пользователя |
+| [DeskChan:show-technical](#show-technical) | String / Map | — | Показать текст на экране |
 ## Описание
 
 ### <a name="user-said"></a>DeskChan:user-said
@@ -69,3 +69,12 @@ characterImage: String
 #### Данные: Нет
 
 Оставляет заявку в очередь на получение реплики пользователя. Теперь следующая фраза, которую произнесёт пользователь через DeskChan:user-said, поступит к вам в качестве ответа минуя обработчики команд и диалогов.
+
+---
+### <a name="show-technical"></a>DeskChan:show-technical
+#### Данные: Map<String, Object>
+
+    name: String
+    text: String
+
+Показывает окно сообщения с названием name и текстом text.
