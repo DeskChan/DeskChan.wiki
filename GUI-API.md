@@ -20,37 +20,37 @@
 
 | Имя | Параметр | Ответ | Краткое описание |
 |-|-|-|-|
-| [gui:register-simple-action](#register-simple-action) | Map | Нет | Добавление пункта в контекстное меню |
-| [gui:register-simple-actions](#register-simple-actions) | Map | Нет | Добавление подменю из пунктов в контекстное меню |
-| [gui:say](#say) | Map | Нет | Показать сообщение |
-| [gui:say](#say2) | String | Нет | Показать сообщение |
+| [gui:register-simple-action](#register-simple-action) | Map | — | Добавление пункта в контекстное меню |
+| [gui:register-simple-actions](#register-simple-actions) | Map | — | Добавление подменю из пунктов в контекстное меню |
+| [gui:say](#say) | Map | — | Показать сообщение |
+| [gui:say](#say2) | String | — | Показать сообщение |
 |||||
-| [gui:set-image](#set-image) | String | Нет | Сменить стандартный спрайт |
-| [gui:change-skin](#change-skin) | String | Нет | Сменить текущий пакет спрайтов |
-| [gui:set-skin-filter](#set-skin-filter) | Map | Нет | Наложить (сбросить) цветовой фильтр на персонажа |
-| [gui:resize-character](#resize-character) | Map | Нет | Сменить размер персонажа |
-| [gui:change-skin-opacity](#change-skin-opacity) | Map | Нет | Сменить прозрачность персонажа |
-| [gui:hide-character](#hide-character) | Нет | Нет | Скрывает персонажа |
-| [gui:show-character](#show-character) | Нет | Нет | Возвращает персонажа из скрытия |
-| [gui:send-character-front](#send-character-front) | Нет | Нет | Переносит персонажа поверх всех окон |
+| [gui:set-image](#set-image) | String | — | Сменить стандартный спрайт |
+| [gui:change-skin](#change-skin) | String | — | Сменить текущий пакет спрайтов |
+| [gui:set-skin-filter](#set-skin-filter) | Map | — | Наложить (сбросить) цветовой фильтр на персонажа |
+| [gui:resize-character](#resize-character) | Map | — | Сменить размер персонажа |
+| [gui:change-skin-opacity](#change-skin-opacity) | Map | — | Сменить прозрачность персонажа |
+| [gui:hide-character](#hide-character) | — | — | Скрывает персонажа |
+| [gui:show-character](#show-character) | — | — | Возвращает персонажа из скрытия |
+| [gui:send-character-front](#send-character-front) | — | — | Переносит персонажа поверх всех окон |
 |||||
-| [gui:change-balloon-timeout](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
-| [gui:change-balloon-opacity](#change-balloon-timeout) | Double | Нет | Сменить стандартную задержку сообщения |
-| [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | Нет | Сменить режим положения облачка |
+| [gui:change-balloon-timeout](#change-balloon-timeout) | Double | — | Сменить стандартную задержку сообщения |
+| [gui:change-balloon-opacity](#change-balloon-timeout) | Double | — | Сменить стандартную задержку сообщения |
+| [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | — | Сменить режим положения облачка |
 |||||
-| [gui:setup-options-tab](#setup-options-tab) | Map | Нет | Создать/Перерисовать вкладку в опциях |
-| [gui:update-options-tab](#update-options-tab) | Map | Нет | Обновить поля во вкладке опций |
-| [gui:setup-options-submenu](#setup-options-submen) | Map | Нет | Создать/Перерисовать подменю вкладки "Плагины" |
-| [gui:update-options-submen](#update-options-submen) | Map | Нет | Обновить поля подменю вкладки "Плагины" |
-| [gui:show-custom-window](#show-custom-window) | Map | Нет | Создать окно с настраиваевым содержимым |
-| [gui:show-custom-submenu](#show-custom-submenu) | String | Нет | Открыть ранее заданное окно настроек |
-| [gui:show-custom-submenu](#show-custom-submenu2) | Map | Нет | Открыть ранее заданное окно настроек |
-| [gui:show-notification](#show-notification) | Map | Нет | Показать уведомление |
+| [gui:setup-options-tab](#setup-options-tab) | Map | — | Создать/Перерисовать вкладку в опциях |
+| [gui:update-options-tab](#update-options-tab) | Map | — | Обновить поля во вкладке опций |
+| [gui:setup-options-submenu](#setup-options-submen) | Map | — | Создать/Перерисовать подменю вкладки "Плагины" |
+| [gui:update-options-submen](#update-options-submen) | Map | — | Обновить поля подменю вкладки "Плагины" |
+| [gui:show-custom-window](#show-custom-window) | Map | — | Создать окно с настраиваевым содержимым |
+| [gui:show-custom-submenu](#show-custom-submenu) | String | — | Открыть ранее заданное окно настроек |
+| [gui:show-custom-submenu](#show-custom-submenu2) | Map | — | Открыть ранее заданное окно настроек |
+| [gui:show-notification](#show-notification) | Map | — | Показать уведомление |
 |||||
-| [gui:change-layer-mode](#change-layer-mode) | String | Нет | Сменить режим положения окна |
+| [gui:change-layer-mode](#change-layer-mode) | String | — | Сменить режим положения окна |
 | [gui:choose-files](#choose-files) | Map | Да | Диалог выбора нескольких файлов |
 | [gui:choose-directory](#choose-directory) | Map | Да | Диалог выбора папки |
-| [gui:play-sound](#play-sound) | Map | Нет | Возпроизвести звук |
+| [gui:play-sound](#play-sound) | Map | — | Возпроизвести звук |
 
 ## Описание
 
@@ -324,19 +324,19 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="hide-character"></a>gui:hide-character
-#### Данные: Нет
+#### Данные: —
 
 Прячет персонажа.
 
 ---
 ### <a name="show-character"></a>gui:show-character
-#### Данные: Нет
+#### Данные: —
 
 Возвращает видимость персонажа.
 
 ---
 ### <a name="send-character-front"></a>gui:send-character-front
-#### Данные: Нет
+#### Данные: —
 
 Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
 
