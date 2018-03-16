@@ -4,4 +4,6 @@
 
 3) Необходимо форкнуть репозиторий DeskChan
 
+![fork-rep-image-1](images/fork-rep-image-1.jpg)
 
+![fork-rep-image-1](images/fork-rep-image-3.jpg)
