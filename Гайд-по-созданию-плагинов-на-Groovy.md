@@ -125,6 +125,36 @@ println tmp
 }
 ```
 
+#### Работа с файлами
+
+Работа с файлами в Groovy происходит намного проще, чем в Java, что не может не радовать.
+
+```groovy
+// Получить текст файла
+def file = new File('filename.txt')
+if(!file.exists() || !file.canRead()) return
+
+String text = file.getText('UTF-8')
+String[] lines = file.readLines('UTF-8')
+
+
+// Записать текст в файл
+file = new File('filename.txt')
+if(!file.exists()) file.createNewFile()
+
+file.text = '' // Добавьте это, чтобы стереть файл и начать запись заново
+file.write("Some text") // Добавить текст
+
+writer.close()
+```
+
+#### Выполнение команды в терминале
+
+```groovy
+Process proc = "ls /badDir".execute()
+proc.consumeProcessOutput(sout, serr) // чтобы перенаправить потоки ввода-вывода
+proc.waitFor() // дождаться конца исполнения
+```
 
 #### ООП
 
