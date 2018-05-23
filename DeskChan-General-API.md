@@ -57,8 +57,10 @@ characterImage: String
 #### Данные: List<Map<String, Object>>
 
     name: String
-    msgTag: String
-    msgData: Object (опционально)
+    actions: List<Map<String, Object>>
+       name: String
+       msgTag: String
+       msgData: Object (опционально)
 
 Регистрирует подменю из пунктов в контекстном меню программы. При выборе одного из пунктов меню будет вызвано соответствующее ему действие с тегом msgTag и msgData (null, если не указать).
 
