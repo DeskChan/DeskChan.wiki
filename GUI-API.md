@@ -38,13 +38,7 @@
 | [gui:change-balloon-opacity](#change-balloon-timeout) | Double | — | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | — | Сменить режим положения облачка |
 |||||
-| [gui:setup-options-tab](#setup-options-tab) | Map | — | Создать/Перерисовать вкладку в опциях |
-| [gui:update-options-tab](#update-options-tab) | Map | — | Обновить поля во вкладке опций |
-| [gui:setup-options-submenu](#setup-options-submen) | Map | — | Создать/Перерисовать подменю вкладки "Плагины" |
-| [gui:update-options-submen](#update-options-submen) | Map | — | Обновить поля подменю вкладки "Плагины" |
-| [gui:show-custom-window](#show-custom-window) | Map | — | Создать окно с настраиваевым содержимым |
-| [gui:show-custom-submenu](#show-custom-submenu) | String | — | Открыть ранее заданное окно настроек |
-| [gui:show-custom-submenu](#show-custom-submenu2) | Map | — | Открыть ранее заданное окно настроек |
+| [gui:set-panel](#set-panel) | Map | — | Задать состояние панели |
 | [gui:show-notification](#show-notification) | Map | — | Показать уведомление |
 |||||
 | [gui:change-layer-mode](#change-layer-mode) | String | — | Сменить режим положения окна |
@@ -403,86 +397,31 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
 
 ---
-### <a name="setup-options-tab"></a>gui:setup-options-tab
+### <a name="set-panel></a>gui:set-panel
 #### Данные: Map<String, Object>
 
-    name: String
-    msgTag: String (опционально)
+    id:String - идентификатор формочки
+    name:String - название формочки, отображаемое в заголовке
+    type:String of (WINDOW, TAB, SUBMENU, PANEL)
+    action: String of (SET, SHOW, HIDE, UPDATE)
     controls: List<Map<String, Object>>
+    onSave: String
+    onClose: String
 
-Создаёт или перерисовывает уже существующую вкладку настроек для плагина, отправившего это сообщение (автоматически удаляется при его выгрузке). В качестве содержимого вкладки выступают элементы, перечисленные в controls.
+Задаёт текущее состояние панели. Панель - единичное меню из управляющих элементов, которое можно отображать в каком-либо окне. Существуют следующие типы панелей (type):
+ - window - Отдельное окно
+ - tab - Вкладка в опциях
+ - submenu - Подменю плагина, отображаемое во вкладке "Плагины"
+ - panel - Панель внутри опций, которую можно открыть только через посыл сообщения или кнопки в опциях
 
-Если указан параметр msgTag, то на вкладку будет добавлена кнопка "Сохранить", которая при нажатии отправляет сообщение с указанным тегом и со значениями элементов управления. 
+Состояние панели задаётся следующими действиями (action):
+ - set - Создаёт панель/перезаписывает существующую панель со всем содержимым. Обязательно указать controls.
+ - show - Отобразить панель.
+ - hide - Скрыть панель.
+ - update - Обновить содержимое полей формы, не меняя саму структуру формы. Обязательно указать controls.
+ - controls - список элементов формы
 
-Полная справка по элементам в статье "Элементы управления".
-
----
-### <a name="setup-options-submenu"></a>gui:setup-options-submenu
-#### Данные: Map<String, Object>
-
-    name: String
-    msgTag: String (опционально)
-    onClose: String (опционально)
-    controls: List<Map<String, Object>>
-
-Аналогично предыдущему. Если передан тег onClose, вам придёт уведомление о том, что окно закрыто.
-
----
-### <a name="update-options-tab"></a>gui:update-options-tab
-#### Данные: Map<String, Object>
-
-    name: String
-    msgTag: String (опционально)
-    controls: List<Map<String, Object>>
-        id: String
-        value: Object
-        disabled: Boolean
-
-Обновляет поля уже созданной вкладки в опциях только для указанных в массиве элементов. Остальные поля не претерпевают никаких изменений.
-
-Полная справка по элементам в статье "Элементы управления".
-
----
-### <a name="update-options-submenu"></a>gui:update-options-submenu
-#### Данные: Map<String, Object>
-
-    name: String
-    msgTag: String (опционально)
-    controls: List<Map<String, Object>>
-        id: String
-        value: Object
-        disabled: Boolean
-
-Аналогично предыдущему
-
----
-### <a name="show-custom-window"></a>gui:show-custom-window
-#### Данные: Map<String, Object>
-
-    name: String (опционально)
-    msgTag: String (опционально)
-    controls: List<Map<String, Object>>
-
-Создаёт и отображает обычное отдельное окно с указанными в controls элементами.
-
-Если указан параметр msgTag, то на вкладку будет добавлена кнопка "Сохранить", которая при нажатии отправляет сообщение с указанным тегом и со значениями элементов управления.
-
-Полная справка по элементам в статье "Элементы управления".
-
----
-### <a name="show-custom-submenu"></a>gui:show-custom-submenu
-#### Данные: String
-
-Открывает заранее созданное окно настроек плагина под указанным именем.
-
----
-### <a name="show-custom-submenu2"></a>gui:show-custom-submenu
-#### Данные: Map<String, Object>
-
-    owner: String
-    menu: String
-
-Открывает заранее созданное окно настроек плагина owner под именем menu. Для случаев, когда запрос на открытие окна отправляется вне вашего плагина (например через кнопку из GUI).
+Если указано свойство onSave, внизу формы появится кнопка "Сохранить", при нажатии на которую на указанный тег будет отправлено сообщение со всеми текущими полями формы. Если указано onClose, то при закрытии формы на указанный тег будет отправлено сообщение со всеми текущими полями формы.
 
 ---
 ### <a name="show-notification"></a>gui:show-notification
