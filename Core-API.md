@@ -1,6 +1,6 @@
 ### Уведомления
 
-| Name<br>Имя | Passed data<br>Передаваемые данные | Description<br>Краткое описание |
+| Name<br>Имя | Passed data<br>Передаваемые данные | Description<br>Описание |
 |-|-|-|
 | [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
 | [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
@@ -11,7 +11,7 @@
 
 ### Функции
 
-| Name<br>Имя | Argument type<br>Тип аргумента | Returns answer?<br>Возвращает ответ? | Description<br>Краткое описание |
+| Name<br>Имя | Argument<br>Аргумент | Answer?<br>Отвечает? | Description<br>Краткое описание |
 |-|-|-|-|
 | [core:register-alternative](#register-alternative) | Map | Х | Регистрация альтернативы |
 | [core:register-alternatives](#register-alternatives) | List | Х | Регистрация альтернатив |
