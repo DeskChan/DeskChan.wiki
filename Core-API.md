@@ -1,40 +1,36 @@
 ### Уведомления
 
-| Имя | Тип аргумента | Краткое описание |
+| Name<br>Имя | Passed data<br>Передаваемые данные | Description<br>Краткое описание |
 |-|-|-|
 | [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
 | [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
-| [core-events:loading-complete](#loading-complete) | Нет | Все плагины загружены в программу |
+| [core-events:loading-complete](#loading-complete) | - | Все плагины загружены в программу |
+| [core-events:log](#log) | Map | Плагин отправил данные для вывода в лог |
+| [core-events:error](#error) | Map | Плагин отправил данные о возникшей внутри него ошибке |
 | [core:update-links](#update-links) | List | Изменился список команд, подписанных на событие |
 
 ### Функции
 
-| Имя | Параметр | Ответ | Краткое описание |
+| Name<br>Имя | Argument type<br>Тип аргумента | Returns answer?<br>Возвращает ответ? | Description<br>Краткое описание |
 |-|-|-|-|
-| [core:register-alternative](#register-alternative) | Map | Нет | Регистрация альтернативы |
-| [core:register-alternatives](#register-alternatives) | List | Нет | Регистрация альтернатив |
-| [core:unregister-alternative](#unregister-alternative) | Map | Нет | Дерегистрация альтернативы |
-| [core:change-alternative-priority](#change-alternative-priority) | Map | Нет | Смена приоритета альтернативы |
-| [core:query-alternatives-map](#query-alternatives-map) | Нет | Да | Получение списка альтернатив |
+| [core:register-alternative](#register-alternative) | Map | Х | Регистрация альтернативы |
+| [core:register-alternatives](#register-alternatives) | List | Х | Регистрация альтернатив |
+| [core:unregister-alternative](#unregister-alternative) | Map | Х | Дерегистрация альтернативы |
+| [core:change-alternative-priority](#change-alternative-priority) | Map | Х | Смена приоритета альтернативы |
+| [core:query-alternatives-map](#query-alternatives-map) | - | ✓ | Получение списка альтернатив |
 ||
-| [core:add-command](#add-command) | Map | Нет | Регистрация команды |
-| [core:remove-command](#remove-command) | String | Нет | Дерегистрация команды |
-| [core:add-event](#add-event) | Map | Нет | Регистрация события |
-| [core:remove-event](#remove-event) | String | Нет | Дерегистрация события |
-| [core:set-event-link](#set-event-link) | Map | Нет | Указание связи событие-команда |
-| [core:remove-event-link](#remove-event-link) | Map | Нет | Удаление связи событие-команда |
-| [core:get-commands-match](#get-commands-match) | Map | Да | Получение списка подписанных на событий команд |
+| [core:add-command](#add-command) | Map | Х | Регистрация команды |
+| [core:remove-command](#remove-command) | String | Х | Дерегистрация команды |
+| [core:add-event](#add-event) | Map | Х | Регистрация события |
+| [core:remove-event](#remove-event) | String | Х | Дерегистрация события |
+| [core:set-event-link](#set-event-link) | Map | Х | Указание связи событие-команда |
+| [core:remove-event-link](#remove-event-link) | Map | Х | Удаление связи событие-команда |
+| [core:get-commands-match](#get-commands-match) | Map | ✓ | Получение списка подписанных на событий команд |
 ||
-| [core:create-pipe](#create-pipe) | String | Нет | Создание конвейера |
-| [core:append-pipe-stage](#append-pipe-stage) | Map | Нет | Присоединение к конвейеру снизу |
-| [core:prepend-pipe-stage](#prepend-pipe-stage) | Map | Нет | Присоединение к конвейеру сверху |
-| [core:remove-pipe-stage](#remove-pipe-stage) | Map | Нет | Отсоединение от конвейера |
-| [core:destroy-pipe](#destroy-pipe) | String | Нет | Удаление конвейера |
-||
-| [core-utils:notify-after-delay](#notify-after-delay) | Map | Да | Таймер |
-| [core-utils:distribute-resources](#distribute-resources) | String | Нет | Распределить ресурсы из списка ресурсов |
-| [core:get-plugin-data-dir](#get-plugin-data-dir) | Нет | Да | Получение каталога данных плагина |
-| [core:quit](#quit) | Integer | Нет | Безусловное завершение работы |
+| [core:set-language](#set-language) | String | Х | Таймер |
+| [core-utils:notify-after-delay](#notify-after-delay) | Map | ✓ | Таймер |
+| [core-utils:distribute-resources](#distribute-resources) | String | Х | Распределить ресурсы из списка ресурсов |
+| [core:quit](#quit) | Integer | Х | Безусловное завершение работы |
 
 ## Описание
 
@@ -61,6 +57,17 @@
 
 Посылается ядром единожды, когда произведена начальная загрузка программы.
 
+---
+### <a name="loading-complete"></a>core-events:loading-complete
+#### Данные: Нет
+
+Посылается ядром единожды, когда произведена начальная загрузка программы.
+
+---
+### <a name="loading-complete"></a>core-events:loading-complete
+#### Данные: Нет
+
+Посылается ядром единожды, когда произведена начальная загрузка программы.
 ---
 ### <a name="update-links"></a>core:update-links
 #### Данные: List<Map>
@@ -99,18 +106,6 @@
 Удаление альтернативы dstTag для тега srcTag. Альтернатива будет удалена только если данное сообщение отправлено тем же плагином, что и зарегистрировал данную альтернативу.
 
 ---
-### <a name="change-alternative-priority"></a>core:change-alternative-priority
-#### Данные: Map<String, Object>
-
-    srcTag: String
-    dstTag: String
-    priority: Integer
-
-Изменяет числовое значение приоритета для альтернативы dstTag для тега srcTag. Изменить приоритет альтернативы может любой плагин, а не только тот, который её зарегистрировал.
-
-В нормальных условиях изменять приоритет альтернативы следует только по запросу пользователя.
-
----
 ### <a name="query-alternatives-map"></a>core:query-alternatives-map
 #### Данные: Нет
 #### Ответное сообщение: Map<String, Object>
@@ -124,16 +119,22 @@
 
 Служит для запроса списка всех зарегистрированных альтернатив. Полезно для предоставления пользователю возможности настройки приоритетов.
 
-Тег ответного сообщения соответствует идентификатору плагина, пославшего запрос. seq в ответном сообщении равен seq в запросе.
+Тег ответного сообщения соответствует идентификатору плагина, пославшего запрос.
 
 ---
 ### <a name="add-command"></a>core:add-command
 #### Данные: Map<String, Object>
 
     tag: String
-    Любые данные
+    info: String (?)
+    msgInfo: String or Map of (String -> String) (?)
 
-Регистрирует новую команду, которую можно вызвать по tag. Все пересылаемые данные сохранятся и будут переданы всем событиям, на которые будет подписана команда.
+Регистрирует новую команду, которую можно вызвать по tag.
+
+info - информация о том, что делает команда.
+msgInfo - информация о данных, которые требует команда. Если это String, то будет указано, что команда принимает всего один параметр, в случае Map указываются название и информация о каждом аргументе, которые требует команда.
+
+Информация, указанная при регистрации команды - справочная. Вы можете скрыть определённые возможности или не указывать ничего, это не ограничит вас в возможностях.
 
 ---
 ### <a name="remove-command"></a>core:remove-command
@@ -148,8 +149,17 @@
 #### Данные: Map<String, Object>
 
     tag: String
+    info: String  (?)
+    ruleInfo: String  (?)
 
-Регистрирует новое событие, на которое можно подписаться по tag.
+Регистрирует новое событие, которое будет отсылаться от имени tag.
+
+info - информация о том, когда вызывается событие.
+msgInfo - информация о данных, которые требуются событию. В случае отсутствия будет указано, что событие вызывает всех подписантов безусловно.
+
+Информация, указанная при регистрации события - справочная. Вы можете скрыть определённые возможности или не указывать ничего, это не ограничит вас в возможностях.
+
+В дальнейшем информация о подписантах будет отправляться на тэг "core:update-links:"+tag.
 
 ---
 ### <a name="remove-event"></a>core:remove-event
@@ -165,11 +175,11 @@
 
     eventName: String
     commandName: String
-    rule: String (опционально)
-    msgData: Object (опционально)
-    isDefault: Boolean (опционально)
+    rule: String (?)
+    msgData: Object (?)
+    isDefault: Boolean (?)
 
-Подписывает команду commandName на событие eventName. Если rule не указано, то команда будет вызвана безусловно. Если указано msgData, то msgData будет передано в команду при вызове. Если не указано isDefault, то подписка будет подпиской по умолчанию, то есть неудаляемой.
+Подписывает команду commandName на событие eventName. Если rule не указано, то команда будет вызвана безусловно. Если указано msgData, то msgData будет передано в команду при вызове. Если не указано isDefault, то подписка будет подпиской по умолчанию, то есть неудаляемой (её можно будет лишь скрыть, но при перезагрузке связок она появится снова).
 
 ---
 ### <a name="remove-event-link"></a>core:remove-set-event-link
@@ -191,71 +201,38 @@
     commands: Map<String, Object>
         Ключи: названия команд
         Значения: Map<String, Object>
-            rule: String (опционально)
-            msgData: Object (опционально)
+            tag: String
+            rule: String (?)
+            msgData: Object (?)
 
 Запрашивает список подписанных на событие eventName команд. В качестве ответа получает список команды-параметры. Если для команды не указано rule, подразумевается, что команду нужно вызвать безусловно, иначе там лежат правила, по которым вы сами должны определить, вызывать ли команду или нет. Если для команды указано поле msgData, то значение этого поля нужно отправить команде вместе с вызовом. Все команды вы должны вызвать вручную.
 
 ---
-### <a name="create-pipe"></a>core:create-pipe
+### <a name="set-language"></a>core:set-language
 #### Данные: String
 
-    Имя пайпа
+    Ключ языка (2 буквы в нижнем регистре)
 
-Создаёт пайп (конвейер) с указанным именем. После этого ядро подписывается на указанный тег и реализует некоторую логику.
-
----
-### <a name="append-pipe-stage"></a>core:append-pipe-stage
-#### Данные: Map<String, Object>
-
-    pipe: String
-    tag: String
-
-Добавляет тег tag в конец конвейера pipe. Теперь вы обязаны слушать тег tag и пересылать данные каждого сообщения с тегом pipe. При этом данные всегда имеют тип Map<String, Object> и вы можете менять любые его ключи кроме seq и pipeReplyTo.
-
----
-### <a name="prepend-pipe-stage"></a>core:prepend-pipe-stage
-#### Данные: Map<String, Object>
-
-    pipe: String
-    tag: String
-        
-Добавляет тег tag в начало конвейера pipe. Требования те же, что и для core:append-pipe-stage.
-
----
-### <a name="remove-pipe-stage"></a>core:remove-pipe-stage
-#### Данные: Map<String, Object>
-
-    pipe: String
-    tag: String
-
-Удаляет тег tag из конвейера pipe. Теперь вы не обязаны слушать тег tag. Также теги автоматически удаляются из конвейера при выгрузке плагина, который их добавил. Удалить тег из конвейера может только тот плагин, который его туда добавил.
-
----
-### <a name="destroy-pipe"></a>core:destroy-pipe
-#### Данные: String
-
-    Имя пайпа
-
-Уничтожает указанный пайп. Пайп должен быть создан тем же плагином, что и уничтожает его. При выгрузке плагина все созданные им пайпы уничтожаются автоматически.
+Выставляет язык программу и сохраняет выбор.
 
 ---
 ### <a name="notify-after-delay"></a>core-utils:notify-after-delay
 #### Данные: Map<String, Object>
 
-    delay: int или long (опционален)
+    delay: Long
+    cancel: Integer (?)
     
-#### Ответное сообщение: Map<String, Object>
 
-    seq: Object
+ВНИМАНИЕ: Пользуйтесь PluginProxy.setTimer вместо этого события.
 
-Вместо использования стандартных Java-таймеров или таймеров, предоставляемых различными тулкитами, рекомендуется
-пользоваться этим сообщением, которое использует самый эффективный способ, доступный в текущей среде.
+Вместо использования стандартных Java-таймеров или таймеров, предоставляемых различными тулкитами, для таймеров в DeskChan используется это сообщение, которое использует самый эффективный способ, доступный в текущей среде.
+
+После вызова этой функции вам вернётся идентификатор таймера. Вы можете им воспользоваться, чтобы отменить таймер.
 
 Спустя delay миллисекунд после отправки сообщения будет вызвана callback-функция, передаваемая третьим параметром
-метода sendMessage. Ей будет передан тот же seq, что и при вызове.
+метода sendMessage.
 
-Если указать seq тайматута, который уже идёт, то он будет перезапущен с новым временем. Если время не указано или отрицительное (по умолчанию delay равен -1), то таймаут будет отменён.
+Если указать id таймера в качестве cancel, таймер будет отменён.
 
 ---
 ### <a name="distribute-resources"></a>core-utils:distribute-resources
@@ -282,4 +259,4 @@
 
     время задержки в мс
 
-Инициирует завершение приложения. Все плагины будут выгружены. Отменить завершение приложения штатными средствами нельзя. Если указано время задержки, то выход произойдёт через некоторое время, иначе если данные=null, то выход произойдёт сразу.
+Инициирует завершение приложения. Все плагины будут выгружены. Отменить завершение приложения штатными средствами нельзя. Если указано время задержки, то выход произойдёт через некоторое время, иначе если данные=null, то выход после времени, указанного в свойствах плагина под ключом quitDelay
