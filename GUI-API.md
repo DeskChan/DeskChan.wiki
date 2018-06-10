@@ -8,7 +8,7 @@
 | [gui-events:character-double-click](#character-double-click) | Map | Двойной клик левой кнопкой по персонажу |
 | [gui-events:character-mouse-moved](#character-mouse-moved) | Map | Перемещение курсора над персонажем |
 | [gui-events:character-start-drag](#character-start-drag) | Map | Перетаскивание персонажа |
-| [gui-events:character-stop-drag](#character-stop-drag | Map | Персонажа больше не перетаскивают |
+| [gui-events:character-stop-drag](#character-stop-drag) | Map | Персонажа больше не перетаскивают |
 |||||
 | [gui-events:balloon-left-click](#balloon-left-click) | Map | Клик левой кнопкой мыши по сообщению |
 | [gui-events:balloon-right-click](#balloon-right-click) | Map | Клик правой кнопкой мыши по сообщению |
@@ -41,6 +41,7 @@
 | [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | — | Сменить режим положения облачка |
 | [gui:set-user-balloon-path](#set-user-balloon-path) | String | — | Сменить облачко пользователя |
 | [gui:set-character-balloon-path](#set-character-balloon-path) | String | — | Сменить облачко персонажа |
+| [gui:raise-user-balloon](raise-user-balloon) | — | — | Вызвать облачко пользователя |
 |||||
 | [gui:set-panel](#set-panel) | Map | — | Задать состояние панели |
 | [gui:show-notification](#show-notification) | Map | — | Показать уведомление |
@@ -344,10 +345,19 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
 
 ---
-### <a name="send-character-front"></a>gui:send-character-front
-#### Data: —
+### <a name="set-character-position"></a>gui:set-character-position
+#### Data: Map
 
-Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
+    top: Integer (?)
+    bottom: Integer (?)
+    left: Integer (?)
+    right: Integer (?)
+    horizontalPercent: Integer (?)
+    verticalPercent: Integer (?)
+
+Задать позицию персонажа. Будут применены свойства, указанные самыми последними, если найдены противоречащие.
+Проценты указываются относительно размеров экрана, в диапазоне 0:100.
+
 ---
 ### <a name="is-character-visible"></a>is-character-visible
 #### Data: —
@@ -426,6 +436,12 @@ nodeX/nodeY - координаты мыши во время прокрутки �
     размер, в процентах
 
 Изменить размер облачка в процентах.
+
+---
+### <a name="raise-user-balloon"></a>gui:raise-user-balloon
+#### Data: -
+
+Вызвать облачко пользователя на экран.
 
 ---
 ### <a name="set-panel></a>gui:set-panel
