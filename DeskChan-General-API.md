@@ -32,19 +32,20 @@
 
 ---
 ### <a name="just-said"></a>DeskChan:just-said
-#### Данные: String
+#### Данные: Map
 
     msgData: String
 
 Персонаж сказал что-либо. Для контроля сказанных персонажем реплик рекомендуется подписываться на это событие вместо DeskChan:say, поскольку не все фразы, отправленные через DeskChan:say или DeskChan:request-say, могу оказаться на экране.
 
 ---
-### <a name="just-said"></a>DeskChan:just-said
+### <a name="voice-recognition"></a>DeskChan:voice-recognition
 #### Данные: String
 
     msgData: String
 
-Персонаж сказал что-либо. Для контроля сказанных персонажем реплик рекомендуется подписываться на это событие вместо DeskChan:say, поскольку не все фразы, отправленные через DeskChan:say или DeskChan:request-say, могу оказаться на экране.
+Пользователь сказал что-либо cредствами распознавания речи. Сделано отдельным событием, чтобы пользователь имел возможность исправить ошибки распознавания речи перед отправкой запроса.
+
 ---
 ### <a name="request-say"></a>DeskChan:request-say
 #### Данные: Map<String, Object>
