@@ -4,7 +4,7 @@
 |-|-|-|
 | [core-events:plugin-load](#plugin-load) | String | Загружен новый плагин |
 | [core-events:plugin-unload](#plugin-unload) | String | Выгружен плагин |
-| [core-events:loading-complete](#loading-complete) | - | Все плагины загружены в программу |
+| [core-events:loading-complete](#loading-complete) | — | Все плагины загружены в программу |
 | [core-events:log](#log) | Map | Плагин отправил данные для вывода в лог |
 | [core-events:error](#error) | Map | Плагин отправил данные о возникшей внутри него ошибке |
 | [core:update-links](#update-links) | List | Изменился список команд, подписанных на событие |
@@ -17,7 +17,7 @@
 | [core:register-alternatives](#register-alternatives) | List | Х | Регистрация альтернатив |
 | [core:unregister-alternative](#unregister-alternative) | Map | Х | Дерегистрация альтернативы |
 | [core:change-alternative-priority](#change-alternative-priority) | Map | Х | Смена приоритета альтернативы |
-| [core:query-alternatives-map](#query-alternatives-map) | - | ✓ | Получение списка альтернатив |
+| [core:query-alternatives-map](#query-alternatives-map) | — | ✓ | Получение списка альтернатив |
 ||
 | [core:add-command](#add-command) | Map | Х | Регистрация команды |
 | [core:remove-command](#remove-command) | String | Х | Дерегистрация команды |
@@ -28,7 +28,7 @@
 | [core:get-commands-match](#get-commands-match) | Map | ✓ | Получение списка подписанных на событий команд |
 ||
 | [core:set-language](#set-language) | String | Х | Сменить язык |
-| [core:save-all-properties](#save-all-properties) | - | Х | Запросить плагины сохранить все их опции |
+| [core:save-all-properties](#save-all-properties) | — | Х | Запросить плагины сохранить все их опции |
 | [core-utils:notify-after-delay](#notify-after-delay) | Map | ✓ | Таймер |
 | [core-utils:distribute-resources](#distribute-resources) | String | Х | Распределить ресурсы из списка ресурсов |
 | [core:quit](#quit) | Integer | Х | Безусловное завершение работы |
@@ -244,12 +244,11 @@ msgInfo - информация о данных, которые требуютс�
 Если указать id таймера в качестве cancel, таймер будет отменён.
 
 ---
-### <a name="distribute-resources"></a>core-utils:distribute-resources
-#### Данные: String
+### <a name="save-all-properties"></a>core-utils:save-all-properties
+#### Данные: —
 
-    Путь до файла-инструкции
+Запрос всем плагинам сохранить их опции.
 
-Распределяет ресурсы согласно файлу-инструкции. Подробнее в статье "Пакеты ресурсов".
 ---
 ### <a name="distribute-resources"></a>core-utils:distribute-resources
 #### Данные: String
