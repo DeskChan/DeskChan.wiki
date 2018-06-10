@@ -1,13 +1,14 @@
 ### Уведомления
 
-| Имя | Тип аргумента | Краткое описание |
+| Name<br>Имя | Passed data<br>Передаваемые данные | Description<br>Описание |
 |-|-|-|
 | [gui-events:character-left-click](#character-left-click) | Map | Клик левой кнопкой мыши по персонажу |
 | [gui-events:character-right-click](#character-right-click) | Map | Клик правой кнопкой мыши по персонажу |
 | [gui-events:character-middle-click](#character-middle-click) | Map | Клик средней кнопкой мыши по персонажу |
 | [gui-events:character-double-click](#character-double-click) | Map | Двойной клик левой кнопкой по персонажу |
 | [gui-events:character-mouse-moved](#character-mouse-moved) | Map | Перемещение курсора над персонажем |
-| [gui-events:character-scroll](#character-scroll) | Map | Прокрутка колеса мыши над персонажем |
+| [gui-events:character-start-drag](#character-start-drag) | Map | Перетаскивание персонажа |
+| [gui-events:character-stop-drag](#character-stop-drag | Map | Персонажа больше не перетаскивают |
 |||||
 | [gui-events:balloon-left-click](#balloon-left-click) | Map | Клик левой кнопкой мыши по сообщению |
 | [gui-events:balloon-right-click](#balloon-right-click) | Map | Клик правой кнопкой мыши по сообщению |
@@ -18,29 +19,33 @@
 
 ### Функции
 
-| Имя | Параметр | Ответ | Краткое описание |
+| Name<br>Имя | Argument<br>Аргумент | Answer?<br>Отвечает? | Description<br>Краткое описание |
 |-|-|-|-|
 | [gui:register-simple-action](#register-simple-action) | Map | — | Добавление пункта в контекстное меню |
-| [gui:register-simple-actions](#register-simple-actions) | Map | — | Добавление подменю из пунктов в контекстное меню |
-| [gui:say](#say) | Map | — | Показать сообщение |
-| [gui:say](#say2) | String | — | Показать сообщение |
+| [gui:register-simple-actions](#register-simple-actions) | Map | — | Добавление подменю из пунктов в контекстное меню 
 |||||
-| [gui:set-image](#set-image) | String | — | Сменить стандартный спрайт |
+| [gui:set-image](#set-image) | String | — | Сменить текущий спрайт |
 | [gui:change-skin](#change-skin) | String | — | Сменить текущий пакет спрайтов |
 | [gui:set-skin-filter](#set-skin-filter) | Map | — | Наложить (сбросить) цветовой фильтр на персонажа |
-| [gui:resize-character](#resize-character) | Map | — | Сменить размер персонажа |
+| [gui:resize-character](#resize-character) | Map | — | Изменить размер персонажа |
 | [gui:change-skin-opacity](#change-skin-opacity) | Map | — | Сменить прозрачность персонажа |
 | [gui:hide-character](#hide-character) | — | — | Скрывает персонажа |
 | [gui:show-character](#show-character) | — | — | Возвращает персонажа из скрытия |
+| [gui:is-character-visible](#is-character-visible) | — | Boolean | Узнать, видим ли персонаж |
 | [gui:send-character-front](#send-character-front) | — | — | Переносит персонажа поверх всех окон |
+| [gui:set-character-position](#set-character-position) | Map | — | Задать позицию персонажа |
 |||||
+| [gui:resize-balloon](resize-balloon) | Map | — | Изменить размер облачка персонажа |
 | [gui:change-balloon-timeout](#change-balloon-timeout) | Double | — | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-opacity](#change-balloon-timeout) | Double | — | Сменить стандартную задержку сообщения |
 | [gui:change-balloon-position-mode](#change-balloon-position-mode) | String | — | Сменить режим положения облачка |
+| [gui:set-user-balloon-path](#set-user-balloon-path) | String | — | Сменить облачко пользователя |
+| [gui:set-character-balloon-path](#set-character-balloon-path) | String | — | Сменить облачко персонажа |
 |||||
 | [gui:set-panel](#set-panel) | Map | — | Задать состояние панели |
 | [gui:show-notification](#show-notification) | Map | — | Показать уведомление |
 |||||
+| [gui:set-interface-style](#set-interface-style) | String | — | Сменить текущий стиль интерфейса |
 | [gui:change-layer-mode](#change-layer-mode) | String | — | Сменить режим положения окна |
 | [gui:choose-files](#choose-files) | Map | Да | Диалог выбора нескольких файлов |
 | [gui:choose-directory](#choose-directory) | Map | Да | Диалог выбора папки |
@@ -49,7 +54,7 @@
 ## Описание
 
 ### <a name="character-left-click"></a>gui-events:character-left-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -62,7 +67,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="character-right-click"></a>gui-events:character-right-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -75,7 +80,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="character-middle-click"></a>gui-events:character-middle-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -88,7 +93,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="character-double-click"></a>gui-events:character-double-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -101,7 +106,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="character-mouse-moved"></a>gui-events:character-mouse-moved
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -114,7 +119,7 @@ nodeX/nodeY - координаты мыши относительно персо�
 
 ---
 ### <a name="character-scroll"></a>gui-events:character-scroll
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -128,9 +133,27 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Если прокрутка происходила вниз, то delta=1, иначе delta=-1
 
 ---
+### <a name="character-start-drag"></a>gui-events:character-start-drag
+#### Data: Map<String, Object>
+
+    screenX: Integer
+    screenY: Integer
+
+Пользователь начал перетаскивать персонажа. 
+
+---
+### <a name="character-stop-drag"></a>gui-events:character-stop-drag
+#### Data: Map<String, Object>
+
+    screenX: Integer
+    screenY: Integer
+
+Пользователь закончил перетаскивать персонажа. 
+
+---
 
 ### <a name="balloon-left-click"></a>gui-events:balloon-left-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -143,7 +166,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="balloon-right-click"></a>gui-events:balloon-right-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -156,7 +179,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="balloon-middle-click"></a>gui-events:balloon-middle-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -169,7 +192,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="balloon-double-click"></a>gui-events:balloon-double-click
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -182,7 +205,7 @@ nodeX/nodeY - координаты мыши во время клика отно�
 
 ---
 ### <a name="balloon-mouse-moved"></a>gui-events:balloon-mouse-moved
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -195,7 +218,7 @@ nodeX/nodeY - координаты мыши относительно облач�
 
 ---
 ### <a name="balloon-scroll"></a>gui-events:balloon-scroll
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     screenX: Integer
     screenY: Integer
@@ -210,11 +233,11 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="register-simple-action"></a>gui:register-simple-action
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     name: String
     msgTag: String
-    msgData: Object (опционально)
+    msgData: Object (?)
 
 Регистрирует пункт меню в контекстном меню программы. При выборе пункта меню будет вызвано действие с тегом msgTag и msgData (null, если не указать).
 
@@ -224,7 +247,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="register-simple-actions"></a>gui:register-simple-actions
-#### Данные: List<Map<String, Object>>
+#### Data: List<Map<String, Object>>
 
     name: String
     msgTag: String
@@ -237,55 +260,41 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Рекомендуется не обращаться напрямую к плагину gui, а использовать альтернативу DeskChan:register-simple-actions.
 
 ---
-### <a name="say"></a>gui:say
-#### Данные: Map<String, Object>
-
-    text: String
-    skippable: Boolean (опционально)
-    characterImage: String (опционально)
-    timeout: Integer (опционально)
-    priority: Integer (опционально)
-    partible: Boolean (опционально)
-
-Вывести сообщение с текстом text. При этом на время показа сообщения может быть изменена картинка персонажа на указанную в characterImage (из скина, если текущий скин не содержит данного изображения, будет использовано normal).
-
-Сообщение будет закрыто по клику пользователя или по timeout (указывается в миллисекундах, нулевое значение отключает автоматическое закрытие сообщения, при отсутствии значения будет использоваться значение по умолчанию, которое можно настраивать пользователь).
-
-Для сообщения можно задать приоритет. По умолчанию он равен 1000. Каждое сообщение висит как минимум половину своего таймаута. Если посылается запрос на отображение сообщения, когда уже висит "облачко" с другим, то программа руководствуется следующими правилами:
-
- - если приоритет нового сообщения больше, чем предыдущего, то через половину таймаута старого новое отображается сразу поверх старого;
- - если приоритет равен или ниже, то сообщение будет отображено после полного таймаута предыдущего и всех остальных более приоритетных сообщений в очереди;
- - если приоритет равен нулю или меньше, то сообщение считается неважным и не будет запланировано к отображению вообще.
-
-Если указано skippable=false, то сообщение останется в очереди, когда его перекрывает сообщение с более высоким приоритетом. Во всех остальных случаях сообщение будет сразу удалено из очереди, если его перекроет сообщение с более высоким приоритетом.
-
-Если указано partible=false, то сообщение показывается так, как есть. Иначе программа может при необходимости поделить его на части и отдекорировать другим образом.
-
-Рекомендуется вместо прямого обращения к плагину gui использовать альтернативу DeskChan:say.
-
----
-### <a name="say2"></a>gui:say
-#### Данные: String
-
-    текст сообщения
-
-Смотреть gui:say выше. Все остальные аргументы по умолчанию.
-
-Рекомендуется вместо прямого обращения к плагину gui использовать альтернативу DeskChan:say.
-
----
 ### <a name="set-image"></a>gui:set-image
-#### Данные: String
+#### Data: String
 
     Название картинки
 
-Изменить текущую картинку персонажа. Используется, если никакое сообщение не отображается, либо текущее сообщение не переопределяет картинку.
-
+Изменить текущую отображаемую картинку персонажа. Текущее сообщение не будет пропущено.
 Если картинка с таким именем не содержится в текущем скине, то будет использовано normal.
 
 ---
+### <a name="set-interface-style"></a>gui:set-interface-style
+#### Data: String
+
+    Путь до файла стиля интерфейса
+
+Изменить интерфейс программы.
+
+---
+### <a name="set-character-balloon-path"></a>set-character-balloon-path
+#### Data: String
+
+    Путь до файла облачка
+
+Сменить облачко персонажа.
+
+---
+### <a name="set-character-user-path"></a>set-character-user-path
+#### Data: String
+
+    Путь до файла облачка
+
+Сменить облачко пользователя.
+
+---
 ### <a name="change-skin"></a>gui:change-skin
-#### Данные: String или Path
+#### Data: String
 
     путь к скину
 
@@ -293,7 +302,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="set-skin-filter"></a>gui:set-skin-filter
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     red: Float
     green: Float
@@ -304,13 +313,13 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="change-skin-opacity"></a>gui:change-skin-opacity
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
-    absolute: float
+    absolute: Float
       или
-    relative: float
+    relative: Float
 
-    save: boolean (опционально)
+    save: Boolean (?)
 
 Изменяет непрозрачность персонажа. Чем меньше значение, тем прозрачнее изображение. Значение можно задать абсолютно (absolute) либо относительно текущего уровня (relative).
 
@@ -318,28 +327,42 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="hide-character"></a>gui:hide-character
-#### Данные: —
+#### Data: —
 
 Прячет персонажа.
 
 ---
 ### <a name="show-character"></a>gui:show-character
-#### Данные: —
+#### Data: —
 
 Возвращает видимость персонажа.
 
 ---
 ### <a name="send-character-front"></a>gui:send-character-front
-#### Данные: —
+#### Data: —
 
 Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
 
 ---
+### <a name="send-character-front"></a>gui:send-character-front
+#### Data: —
+
+Переносит персонажа на передний план поверх всех окон. Режим отображения персонажа при этом не меняется.
+---
+### <a name="is-character-visible"></a>is-character-visible
+#### Data: —
+#### Answer: Boolean
+
+    находится ли персонаж на эхкране
+
+Узнать, находится ли персонаж на эхкране.
+
+---
 ### <a name="change-balloon-timeout"></a>gui:change-balloon-timeout
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     value: Double
-    save: boolean (опционально)
+    save: Boolean (?)
 
 Изменяет задержку на сообщениях на value. Указывается в мс.
 
@@ -347,10 +370,10 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="change-balloon-opacity"></a>gui:change-balloon-opacity
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     value: Double
-    save: boolean (опционально)
+    save: Boolean (?)
 
 Изменяет непрозрачность облачка на value. Чем меньше значение, тем прозрачнее изображение. Указывается в числе от 0.0 до 1.0.
 
@@ -358,10 +381,10 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="change-layer-mode"></a>gui:change-layer-mode
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     value: String
-    save: boolean (опционально)
+    save: Boolean (?)
 
 Изменяет режим положения окна на value. Возможные значения: "ALWAYS_TOP", "TOP_IF_MESSAGE", "ALWAYS_NORMAL".
 
@@ -369,16 +392,16 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="change-balloon-position-mode"></a>gui:change-balloon-position-mode
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     value: String
-    save: boolean (опционально)
+    save: boolean (?)
 
 Изменяет режим положения облачка на value. Возможные значения: "AUTO", "ABSOLUTE", "RELATIVE".
 
 ---
 ### <a name="resize-character"></a>gui:resize-character
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     scaleFactor: float
       или
@@ -388,7 +411,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
       или
     height: int
 
-    save: boolean (опционально)
+    save: boolean (?)
 
 Увеличивает или уменьшает размер спрайта в зависимости от заданного параметра, в качестве которого может быть либо абсолютное значение масштаба (scaleFactor), либо его относительное изменение в зависимости от текущего значения (zoom), либо конкретные значения ширины (width) или высоты (height).
 
@@ -397,8 +420,16 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 Дополнительный параметр save позволяет указать, нужно ли сохранить изменение в настройках. По умолчанию все изменения не сохраняются.
 
 ---
+### <a name="resize-balloon"></a>gui:resize-balloon
+#### Data: Float
+
+    размер, в процентах
+
+Изменить размер облачка в процентах.
+
+---
 ### <a name="set-panel></a>gui:set-panel
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     id:String - идентификатор формочки
     name:String - название формочки, отображаемое в заголовке
@@ -425,7 +456,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="show-notification"></a>gui:show-notification
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     name: String
     text: String
@@ -434,7 +465,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="choose-files"></a>gui:choose-files
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     title: String (опционально)
     multiple: boolean (опционально)
@@ -460,7 +491,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="choose-directory"></a>gui:choose-directory
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     title: String (опционально)
     initialDirectory: String (опционально)
@@ -473,7 +504,7 @@ nodeX/nodeY - координаты мыши во время прокрутки �
 
 ---
 ### <a name="play-sound"></a>gui:play-sound
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     file: String 
     volume: Float (опционально)
