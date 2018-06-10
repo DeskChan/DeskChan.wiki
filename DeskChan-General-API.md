@@ -19,12 +19,12 @@
 | [DeskChan:request-user-speech](#request-user-speech) | — | Да | Запрос следующей реплики пользователя |
 | [DeskChan:show-technical](#show-technical) | String / Map | — | Показать текст в всплывающем окне |
 | [DeskChan:notify](#notify) | Map | — | Вызвать всплывающее уведомление |
-
+| [DeskChan:commands-list](#commands-list) | — | — | Показать информацию о вариантах ввода |
 
 ## Описание
 
 ### <a name="user-said"></a>DeskChan:user-said
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     msgData: String
 
@@ -32,7 +32,7 @@
 
 ---
 ### <a name="just-said"></a>DeskChan:just-said
-#### Данные: Map
+#### Data: Map
 
     msgData: String
 
@@ -40,7 +40,7 @@
 
 ---
 ### <a name="voice-recognition"></a>DeskChan:voice-recognition
-#### Данные: String
+#### Data: String
 
     msgData: String
 
@@ -48,7 +48,7 @@
 
 ---
 ### <a name="request-say"></a>DeskChan:request-say
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     purpose: String
     priority: Integer
@@ -65,42 +65,56 @@ characterImage: String
 
 ---
 ### <a name="register-simple-action"></a>DeskChan:register-simple-action
-#### Данные: Map<String, Object>
+#### Data: Map<String, Object>
 
     name: String
     msgTag: String
-    msgData: Object (опционально)
+    msgData: Object (?)
 
-Регистрирует пункт меню в контекстном меню программы. При выборе пункта меню будет вызвано действие с тегом msgTag и msgData (null, если не указать).
+ВНИМАНИЕ: Рекомендуется подписываться на событие gui:menu-action, вместо использования этого сообщения.
 
-Действия автоматически удавляются при выгрузке плагина, который их зарегистрировал.
+Регистрирует пункт меню в контекстном меню программы. Пользователь не имеет возможности удалить этот пункт меню. При выборе пункта меню будет вызвано действие с тегом msgTag и msgData (null, если не указать).
+
+Действия автоматически удаляются при выгрузке плагина, который их зарегистрировал.
 
 ---
 ### <a name="register-simple-actions"></a>DeskChan:register-simple-actions
-#### Данные: List<Map<String, Object>>
+#### Data: List<Map<String, Object>>
 
     name: String
     actions: List<Map<String, Object>>
        name: String
        msgTag: String
-       msgData: Object (опционально)
+       msgData: Object (?)
 
-Регистрирует подменю из пунктов в контекстном меню программы. При выборе одного из пунктов меню будет вызвано соответствующее ему действие с тегом msgTag и msgData (null, если не указать).
+Регистрирует подменю из пунктов в контекстном меню программы. Пользователь не имеет возможности удалить это подменю. При выборе одного из пунктов меню будет вызвано соответствующее ему действие с тегом msgTag и msgData (null, если не указать).
 
 Действия автоматически удавляются при выгрузке плагина, который их зарегистрировал.
 
 ---
 ### <a name="request-user-speech"></a>DeskChan:request-user-speech
-#### Данные: Нет
+#### Data: —
 
 Оставляет заявку в очередь на получение реплики пользователя. Теперь следующая фраза, которую произнесёт пользователь через DeskChan:user-said, поступит к вам в качестве ответа минуя обработчики команд и диалогов.
 
 ---
 ### <a name="show-technical"></a>DeskChan:show-technical
-#### Данные: Map<String, Object>
+#### Data: 
 
-    name: String
+    Map<String, Object>
+      name: String (?)
+      text: String
+    или 
     text: String
 
-или text: String
 Показывает окно сообщения с названием name и текстом text.
+
+---
+### <a name="notify"></a>DeskChan:notify
+#### Data: Map<String, Object>
+
+    message: String
+    speech: String (?)
+    speech-purpose: String (?)
+
+Показывает уведомлению пользователю с текстом message. Дополнительно персонаж произнесёт указанную в speech фразу, если она предоставлена. Дополнительно персонаж произнесёт фразу с указанным назначением в speech-purpose, если оно предоставлено.
