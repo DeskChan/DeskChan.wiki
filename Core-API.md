@@ -31,6 +31,7 @@
 | [core:save-all-properties](#save-all-properties) | — | Х | Запросить плагины сохранить все их опции |
 | [core-utils:notify-after-delay](#notify-after-delay) | Map | ✓ | Таймер |
 | [core-utils:distribute-resources](#distribute-resources) | String | Х | Распределить ресурсы из списка ресурсов |
+| [core:open-link](#open-link) | String | Х | Открыть ссылку на файл, папку или ресурс в сети. |
 | [core:quit](#quit) | Integer | Х | Безусловное завершение работы |
 
 ## Описание
@@ -257,6 +258,13 @@ msgInfo - информация о данных, которые требуютс�
 
 Распределяет ресурсы из файла конфигурации персонажа. Подробнее в статье "Как сделать конфигурацию персонажа".
 
+---
+### <a name="distribute-resources"></a>core-utils:distribute-resources
+#### Данные: String
+
+    Путь до файла-инструкции
+
+Распределяет ресурсы из файла конфигурации персонажа. Подробнее в статье "Как сделать конфигурацию персонажа".
 ---
 ### <a name="quit"></a>core:quit
 #### Данные: Integer
