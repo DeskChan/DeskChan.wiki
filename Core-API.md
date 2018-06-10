@@ -27,7 +27,8 @@
 | [core:remove-event-link](#remove-event-link) | Map | Х | Удаление связи событие-команда |
 | [core:get-commands-match](#get-commands-match) | Map | ✓ | Получение списка подписанных на событий команд |
 ||
-| [core:set-language](#set-language) | String | Х | Таймер |
+| [core:set-language](#set-language) | String | Х | Сменить язык |
+| [core:save-all-properties](#save-all-properties) | - | Х | Запросить плагины сохранить все их опции |
 | [core-utils:notify-after-delay](#notify-after-delay) | Map | ✓ | Таймер |
 | [core-utils:distribute-resources](#distribute-resources) | String | Х | Распределить ресурсы из списка ресурсов |
 | [core:quit](#quit) | Integer | Х | Безусловное завершение работы |
@@ -58,16 +59,24 @@
 Посылается ядром единожды, когда произведена начальная загрузка программы.
 
 ---
-### <a name="loading-complete"></a>core-events:loading-complete
-#### Данные: Нет
+### <a name="log"></a>core-events:log
+#### Данные: Map
+    
+    level: String (?)
+    message: String
 
-Посылается ядром единожды, когда произведена начальная загрузка программы.
+Плагин отправил сообщения для вывода в консоль. Сообщение может быть сопровождено уровнем логгирования.
 
 ---
-### <a name="loading-complete"></a>core-events:loading-complete
-#### Данные: Нет
+### <a name="error"></a>core-events:error
+#### Данные: Map
+    
+    class: String
+    message: String
+    stacktrace: List<String>
 
-Посылается ядром единожды, когда произведена начальная загрузка программы.
+Плагин отправил возникшую в нём ошибку.
+
 ---
 ### <a name="update-links"></a>core:update-links
 #### Данные: List<Map>
@@ -234,6 +243,13 @@ msgInfo - информация о данных, которые требуютс�
 
 Если указать id таймера в качестве cancel, таймер будет отменён.
 
+---
+### <a name="distribute-resources"></a>core-utils:distribute-resources
+#### Данные: String
+
+    Путь до файла-инструкции
+
+Распределяет ресурсы согласно файлу-инструкции. Подробнее в статье "Пакеты ресурсов".
 ---
 ### <a name="distribute-resources"></a>core-utils:distribute-resources
 #### Данные: String
