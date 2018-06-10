@@ -1,19 +1,26 @@
 ### Уведомления
 
-| Имя | Тип аргумента | Краткое описание |
+
+| Name<br>Имя | Passed data<br>Передаваемые данные | Description<br>Описание |
 |-|-|-|
 | [DeskChan:user-said](#user-said) | Map | Пользователь сказал что-либо |
+| [DeskChan:just-said](#ust-said) | Map | — | Персонаж сказал что-либо |
+| [DeskChan:voice-recognition](#voice-recognition) | Map | — | Пользователь сказал что-либо средствами распознавания речи |
+
 
 ### Функции
 
-| Имя | Параметр | Ответ | Краткое описание |
+| Name<br>Имя | Argument<br>Аргумент | Answer?<br>Отвечает? | Description<br>Краткое описание |
 |-|-|-|-|
 | [DeskChan:say](#say) | Map | — | Запрос на произнесение определённого текста |
 | [DeskChan:request-say](#say) | Map | — | Запрос на произнесение фразы с определённым контекстом с учётом характера |
 | [DeskChan:register-simple-action](#register-simple-action) | Map | — | Создание пункта в контекстном меню |
 | [DeskChan:register-simple-actions](#register-simple-actions) | List | — | Создание подменю из пунктов в контекстном меню |
 | [DeskChan:request-user-speech](#request-user-speech) | — | Да | Запрос следующей реплики пользователя |
-| [DeskChan:show-technical](#show-technical) | String / Map | — | Показать текст на экране |
+| [DeskChan:show-technical](#show-technical) | String / Map | — | Показать текст в всплывающем окне |
+| [DeskChan:notify](#notify) | Map | — | Вызвать всплывающее уведомление |
+
+
 ## Описание
 
 ### <a name="user-said"></a>DeskChan:user-said
@@ -23,6 +30,21 @@
 
 Пользователь сказал что-либо.
 
+---
+### <a name="just-said"></a>DeskChan:just-said
+#### Данные: String
+
+    msgData: String
+
+Персонаж сказал что-либо. Для контроля сказанных персонажем реплик рекомендуется подписываться на это событие вместо DeskChan:say, поскольку не все фразы, отправленные через DeskChan:say или DeskChan:request-say, могу оказаться на экране.
+
+---
+### <a name="just-said"></a>DeskChan:just-said
+#### Данные: String
+
+    msgData: String
+
+Персонаж сказал что-либо. Для контроля сказанных персонажем реплик рекомендуется подписываться на это событие вместо DeskChan:say, поскольку не все фразы, отправленные через DeskChan:say или DeskChan:request-say, могу оказаться на экране.
 ---
 ### <a name="request-say"></a>DeskChan:request-say
 #### Данные: Map<String, Object>
