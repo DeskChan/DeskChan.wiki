@@ -63,7 +63,7 @@
             "Неправильный адрес" # Сообщение ошибки
         ],
         "class": "IOError", # Класс ошибки
-        "traceback": "...." # Traceback ошибки
+        "stacktrace": "...." # Traceback ошибки
     }
 
 ## Однострочные сообщения
@@ -81,7 +81,7 @@
     
     error Неправильный адрес
     class IOError
-    traceback ....
+    stacktrace ....
     #
 
     setProperty property 5
